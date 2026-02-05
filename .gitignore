@@ -1,0 +1,48 @@
+# ───────────────────────────────
+# ODOO / PYTHON
+# ───────────────────────────────
+
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+*.egg-info/
+.eggs/
+*.log
+
+# Carpetes de Odoo generades automàticament
+.odoo/
+.venv/
+venv/
+env/
+
+# Fitxers de configuració locals
+*.swp
+*.swo
+*.DS_Store
+
+# ───────────────────────────────
+# DOCKER
+# ───────────────────────────────
+sessions/
+
+# Fitxers generats per docker-compose
+*.pid
+*.seed
+*.bak
+
+# ───────────────────────────────
+# VISUAL STUDIO CODE
+# ───────────────────────────────
+
+.vscode/
+.history/
+
+
+
+# ───────────────────────────────
+# TESTS
+# ───────────────────────────────
+
+.coverage
+pytest_cache/

@@ -1,0 +1,21 @@
+<odoo>
+  <data>
+
+
+    <!-- Menú principal -->
+    <menuitem id="menu_perruqueria_root" name="Perruqueria"/>
+
+    <!-- Submenú Serveis -->
+    <menuitem id="menu_perruqueria_servicis"
+            name="Llistat de servicis"
+            parent="menu_perruqueria_root"
+            action="perruqueria.servicis_action_window"/>
+
+    <!-- Submenú Cites -->
+    <menuitem id="menu_perruqueria_cites"
+            name="Pròximes cites"
+            parent="menu_perruqueria_root"
+            action="perruqueria.cites_action_window"/>
+
+  </data>
+</odoo>
