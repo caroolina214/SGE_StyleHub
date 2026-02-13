@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_perruqueria_categoria_servici,perruqueria.categoria.servici,model_perruqueria_categoria_servici,base.group_user,1,1,1,1
+access_perruqueria_servici,perruqueria.servici,model_perruqueria_servici,base.group_user,1,1,1,1
+access_perruqueria_cita,perruqueria.cita,model_perruqueria_cita,base.group_user,1,1,1,1
+access_perruqueria_cita_servici,perruqueria.cita.servici,model_perruqueria_cita_servici,base.group_user,1,1,1,1

@@ -1,0 +1,226 @@
+<odoo>
+  <data>
+
+    <!-- Vista formulari -->
+    <record id="view_perruqueria_cita_form" model="ir.ui.view">
+        <field name="name">perruqueria.cita.form</field>
+        <field name="model">perruqueria.cita</field>
+        <field name="arch" type="xml">
+            <form string="Cita">
+                <div class="mt16"/>
+                <header class="m-3">
+                
+                    <field name="estat" widget="statusbar"
+                        statusbar_visible="draft,confirmed,done,cancelled"
+                        statusbar_fold="done,cancelled"
+                    />
+                    
+                    <button name="action_save"
+                            string="Guardar"
+                            type="object"
+                            class="btn-secondary"
+                            invisible="estat in ('done', 'cancelled')"/>
+
+                    <button name="action_confirm"
+                            string="Confirmar Cita"
+                            type="object"
+                            class="btn-primary"
+                            invisible="estat != 'draft'"/>
+
+                    <button name="action_done"
+                            string="Realitzar"
+                            type="object"
+                            class="btn-outline-success"
+                            invisible="estat != 'confirmed'"/>
+
+                    <button name="action_cancel"
+                            string="Cancel·lar"
+                            type="object"
+                            class="outline btn-outline-danger"
+                            invisible="estat != 'confirmed'"/>
+
+                </header>
+                <group modifiers="{'readonly': [('estat','in',['done','cancelled'])]}">
+                    <sheet>
+                        <group col='3'>
+                            <group colspan='1'>
+                                <div class="w-100">
+                                    <h4 class="text-primary d-flex align-items-center">
+                                        Client
+                                        <button class="btn-link"
+                                                string="VIP 💇🏻‍♀️⭐"
+                                                invisible="not es_client_vip"/>
+                                    </h4>
+                                    <h1>
+                                        <field name="client_id"/>
+                                    </h1>
+                                    <div class="mt32"/>
+                                    <h4 class="text-primary">Estilista</h4>
+                                    <h1>
+                                        <field name="estilista_id"/>
+                                    </h1>
+                                    <div class="mt16"/>
+                                </div>
+                                <field name="data" class="w-100 mt-10" />
+                                <field name="hora_fi" readonly="1" class="w-100" />
+                            </group>
+
+                            <group colspan='2'>
+                                <field name="servicis_cita">
+                                    <list editable="bottom">
+                                        <field name="servici_id"/>
+                                        <field name="preu"/>
+                                        <field name="duracio"/>
+                                    </list>
+                                </field>
+                                <div class="mt16"/>
+                                <group class="d-flex justify-content-end pe-5">
+                                    <group class="w-auto">
+                                        <field name="duracio_total" readonly="1" />
+                                        <field name="preu_total" readonly="1" />
+                                    </group>
+                                </group>                                
+                            </group>
+                        </group>
+                    </sheet>
+                </group>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- Vista llistat -->
+    <record id="view_perruqueria_cita_list" model="ir.ui.view">
+        <field name="name">perruqueria.cita.list</field>
+        <field name="model">perruqueria.cita</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="data" />
+                <field name="client_id" />
+                <field name="estilista_id" />
+                <field name="servicis_cita"/>
+                <field name="duracio_total" string="Duració (min)" width="120"  />
+                <field name="preu_total"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista calendari -->
+    <record id="view_perruqueria_cita_calendar" model="ir.ui.view">
+        <field name="name">perruqueria.cita.calendar</field>
+        <field name="model">perruqueria.cita</field>
+        <field name="arch" type="xml">
+            <calendar string="Calendari de cites" 
+                      date_start="data" 
+                      date_stop="hora_fi" 
+                      quick_create="false"
+                      color="color_estilista">
+                <field name="servicis_cita" string="Servicis"/>
+                <field name="estat"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Vista de busqueda -->
+    <record id="view_perruqueria_cita_search" model="ir.ui.view">
+        <field name="name">perruqueria.cita.search</field>
+        <field name="model">perruqueria.cita</field>
+        <field name="arch" type="xml">
+            <search string="Buscar cites">
+
+                <!-- Filtre per estilista -->
+                <field name="estilista_id" string="Estilista"/>
+
+                <!-- Filtre per client -->
+                <field name="client_id" string="Client"/>
+
+                <!-- Filtres per estat -->
+                <filter name="draft" string="Borrador" domain="[('estat','=','draft')]"/>
+                <filter name="confirmed" string="Confirmades" domain="[('estat','=','confirmed')]"/>
+                <filter name="done" string="Realitzades" domain="[('estat','=','done')]"/>
+                <filter name="cancelled" string="Cancel·lades" domain="[('estat','=','cancelled')]"/>
+
+                <!-- Agrupació per estilista -->
+                <filter name="group_estilista"
+                        string="Agrupar per estilista"
+                        context="{'group_by': 'estilista_id'}"/>
+
+                <!-- Agrupació per client -->
+                <filter name="group_client"
+                        string="Agrupar per client"
+                        context="{'group_by': 'client_id'}"/>
+
+            </search>
+        </field>
+    </record>
+
+    <!-- Vista kanban -->
+    <record id="view_perruqueria_cita_kanban" model="ir.ui.view">
+        <field name="name">perruqueria.cita.kanban</field>
+        <field name="model">perruqueria.cita</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="estat" class="o_kanban_small_column fw-bold" quick_create="false">
+                <field name="title"/>
+                <field name="data"/>
+                <field name="hora_fi"/>
+                <field name="estat"/>
+
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click p-2 rounded-2 mt8 shadow-sm">
+
+                            <!-- Títol -->
+                            <div class="mb-2">
+                                <strong>
+                                    <t t-if="record.title">
+                                        <t t-esc="record.title.value"/>
+                                    </t>
+                                </strong>
+                            </div>
+
+                            <!-- Data i hora -->
+                            <div class="text-muted mb-2">
+                                <t t-if="record.data">
+                                    <t t-esc="record.data.value"/>
+                                </t>
+                                <t t-if="record.hora_fi">
+                                    — <t t-esc="record.hora_fi.value"/>
+                                </t>
+                            </div>
+
+                            <!-- Estat -->
+                            <div>
+                                <t t-if="record.estat.raw_value == 'draft'">
+                                    <span class="badge bg-secondary">Borrador</span>
+                                </t>
+
+                                <t t-if="record.estat.raw_value == 'confirmed'">
+                                    <span class="badge bg-primary">Confirmada</span>
+                                </t>
+
+                                <t t-if="record.estat.raw_value == 'done'">
+                                    <span class="badge bg-success">Realitzada</span>
+                                </t>
+
+                                <t t-if="record.estat.raw_value == 'cancelled'">
+                                    <span class="badge bg-danger">Cancel·lada</span>
+                                </t>
+                            </div>
+
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Acció -->
+    <record id="perruqueria.cites_action_window" model="ir.actions.act_window">
+      <field name="name">Calendari de cites</field>
+      <field name="res_model">perruqueria.cita</field>
+      <field name="view_mode">calendar,kanban,list,form</field>
+    </record>
+
+
+  </data>
+</odoo>

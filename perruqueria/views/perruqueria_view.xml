@@ -1,0 +1,70 @@
+<odoo>
+  <data>
+
+    <!-- Menú principal -->
+    <menuitem id="menu_perruqueria_root"
+              name="Perruqueria" 
+              action="perruqueria.cites_action_window"
+              sequence="1"/>
+
+    <!-- Secció Servicis -->
+    <menuitem id="menu_perruqueria_servicis_root"
+          name="Servicis"
+          parent="menu_perruqueria_root"
+          sequence="2"/>
+    
+    <!-- Submenú Categories -->
+    <menuitem id="menu_perruqueria_categories_servici"
+          name="Categories de servici"
+          parent="menu_perruqueria_servicis_root"
+          action="perruqueria.categoria_servicis_action_window"
+          sequence="1"/>
+    
+    <!-- Submenú Servicis -->
+    <menuitem id="menu_perruqueria_servicis"
+            name="Llistat de servicis"
+            parent="menu_perruqueria_servicis_root"
+            action="perruqueria.servicis_action_window"
+            sequence="2"/>
+    
+    <!-- Acció per a clients -->
+    <record id="perruqueria.clients_action_window" model="ir.actions.act_window">
+      <field name="name">Clients</field>
+      <field name="res_model">res.partner</field>
+      <field name="view_mode">kanban,list,form</field>
+      <field name="view_id" ref="base.res_partner_kanban_view"/>
+      <field name="context">{'kanban_open_record': True}</field>
+      <field name="domain">
+        [ ('employee_ids', '=', False),
+          ('is_company', '=', False),
+          ('name', 'not ilike', 'Simplified Invoice Partner')
+        ]
+      </field>
+    </record>
+
+    <!-- Secció Clients -->
+    <menuitem id="menu_perruqueria_clients"
+              name="Clients"
+              parent="menu_perruqueria_root"
+              action="perruqueria.clients_action_window"
+              sequence="3"/>
+
+    
+    <!-- Acció per a estilistes -->
+    <record id="perruqueria.estilistes_action_window" model="ir.actions.act_window">
+      <field name="name">Estilistes</field>
+      <field name="res_model">hr.employee</field>
+      <field name="view_mode">kanban,list,form</field>
+      <field name="view_id" ref="hr.hr_kanban_view_employees"/>
+      <field name="domain"> [('name', '!=', 'Administrator')]</field>
+    </record>
+
+    <!-- Secció Estilistes -->
+    <menuitem id="menu_perruqueria_estilistes"
+              name="Estilistes"
+              parent="menu_perruqueria_root"
+              action="perruqueria.estilistes_action_window"
+              sequence="4"/>
+    
+  </data>
+</odoo>
