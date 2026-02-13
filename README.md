@@ -7,14 +7,14 @@ Configuració d’un mòdul personalitzat en Odoo, utilitzant un contenidor Dock
 
 ## 📌 Descripció
 **perruqueria** és un mòdul desenvolupat en Odoo per digitalitzar i automatitzar la gestió d’una perruqueria.  
-El sistema permet controlar serveis, estilistes, cites, duracions, solapaments, estats i clients VIP, seguint les necessitats reals de la perruqueria *StyleHub*.
+El sistema permet controlar servicis, estilistes, cites, duracions, solapaments, estats i clients VIP, seguint les necessitats reals de la perruqueria *StyleHub*.
 
 ---
 
 ## 🧩 Funcionalitats principals
 
-### 🔹 Catàleg de serveis
-- Nom del servei  
+### 🔹 Catàleg de servicis
+- Nom del servici  
 - Duració en minuts  
 - Preu base  
 - Descripció opcional  
@@ -26,17 +26,17 @@ El sistema permet controlar serveis, estilistes, cites, duracions, solapaments, 
 - Actiu / Inactiu  
 - Només els estilistes actius poden rebre cites
 
-### 🔹 Cites amb múltiples serveis
+### 🔹 Cites amb múltiples servicis
 Cada cita inclou:
 - Client (`res.partner`)  
 - Estilista (`hr.employee`)  
 - Data i hora d’inici  
-- Línies de serveis (One2many)  
+- Línies de servicis (One2many)  
 - Preu editable per línia  
 - Total automàtic  
 
 ### 🔹 Càlcul automàtic de l’hora de fi
-La cita calcula automàticament l’hora de finalització sumant la duració de tots els serveis seleccionats.
+La cita calcula automàticament l’hora de finalització sumant la duració de tots els servicis seleccionats.
 
 ### 🔹 Prevenció de solapaments
 El sistema impedeix guardar una cita si l’estilista ja té una altra cita en el mateix rang horari.  
@@ -103,14 +103,14 @@ Amb botons d’acció:
 #### 🔹 Camps Computats (`@api.depends`)
 - **`title`** → genera automàticament un títol visible en el calendari amb icones segons estat i distintiu VIP.  
 - **`color_estilista`** → assigna un color automàtic al calendari segons l’estilista.  
-- **`duracio_total`** → suma la duració de tots els serveis de la cita.  
+- **`duracio_total`** → suma la duració de tots els servicis de la cita.  
 - **`hora_fi`** → calcula l’hora de finalització sumant la duració total a la data d’inici.  
-- **`preu_total`** → suma el preu de totes les línies de servei.  
+- **`preu_total`** → suma el preu de totes les línies de servicis.  
 - **`es_client_vip`** → determina si el client és VIP segons les seues categories.
 
 #### 🔹 Funcions Onchange
-*(En el model de línies de servei)*  
-- Actualització automàtica de **preu** i **duració** quan es selecciona un servei.
+*(En el model de línies de servicis)*  
+- Actualització automàtica de **preu** i **duració** quan es selecciona un servici.
 
 #### 🔹 Accions d’Estat (botons)
 - **`action_confirm`** → passa de *borrador* a *confirmada* i valida solapaments.  
@@ -130,7 +130,7 @@ S’executa en:
 - `action_done()`  
 
 #### 🔹 Validacions (`@api.constrains`)
-- **`_check_servicis`** → obliga a tindre almenys un servei en la cita.  
+- **`_check_servicis`** → obliga a tindre almenys un servici en la cita.  
 - **`_check_client_overlap`** → impedeix que un client tinga cites solapades.  
 - **`_check_estilista_overlap`** → impedeix que un estilista tinga cites solapades.
 
@@ -149,7 +149,7 @@ S’executa en:
   S’elimina automàticament si la cita es borra (`ondelete='cascade'`).
 
 - **`servici_id` (Many2one)**  
-  Servei seleccionat del catàleg general.
+  Servici seleccionat del catàleg general.
 
 #### 🔹 Camps editables
 - **`preu`** → preu aplicat en aquesta cita.  
@@ -167,7 +167,7 @@ S’executa en:
 
 #### 🔹 Restricció SQL
 - **`unique_servici_per_cita`**  
-  Garanteix que un mateix servei **no es puga afegir dues vegades** en la mateixa cita.  
+  Garanteix que un mateix servici **no es puga afegir dues vegades** en la mateixa cita.  
   Missatge: *“No pots afegir el mateix servici més d’una vegada en una cita.”*
 
 ---
@@ -193,8 +193,8 @@ S’executa en:
 ---
 
 ## 🧪 Proves recomanades
-- Crear categories i serveis  
-- Crear cites amb múltiples serveis  
+- Crear categories i servicis
+- Crear cites amb múltiples servicis
 - Verificar càlcul de l’hora de fi  
 - Intentar solapar cites  
 - Passar per tots els estats  
